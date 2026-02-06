@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Prank Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Outline&family=Kanit:wght@800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div id="prank-background" class="prank-bg"></div>
+
+    <div class="main-container">
+        <div class="glass-card">
+            <header>
+                <div class="glitch-wrapper">
+                    <h1 class="glitch" data-text="PRANK_GENERATOR">PRANK GENERATOR</h1>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="input-group">
+                    <label>Folder Depth <span class="label-note">(How annoying is this?)</span></label>
+                    <div class="range-wrapper">
+                        <input type="range" id="depth-range" min="1" max="100" value="50" oninput="document.getElementById('depth').value = this.value">
+                        <input type="number" id="depth" value="50" min="1" max="100" oninput="document.getElementById('depth-range').value = this.value">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Hidden Message <span class="label-note">(The reveal)</span></label>
+                    <textarea id="message" rows="3" placeholder="Type the message they will find at the end..."></textarea>
+                </div>
+
+                <button id="genBtn" onclick="generateStructure()">
+                    <span class="btn-text">DEPLOY PRANK</span>
+                    <span class="btn-glitch"></span>
+                </button>
+
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Constructing Infinite Maze...</p>
+                </div>
+
+                <div id="result" class="hidden scale-in">
+                    <div class="success-banner">✓ PAYLOAD READY</div>
+                    
+                    <div id="qrcode-container"></div>
+                    
+                    <div class="btn-row">
+                        <a id="downloadLink" href="#" class="btn-primary">DOWNLOAD ZIP</a>
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                This is just for educational purpose | Use this at your own risk
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        const bgContainer = document.getElementById('prank-background');
+        const rowCount = 20;
+        const text = "PRANK  &nbsp; PRANK  &nbsp; PRANK  &nbsp; PRANK &nbsp; ";
+        
+        for (let i = 0; i < rowCount; i++) {
+            const row = document.createElement('div');
+            row.classList.add('scroll-row');
+            if (i % 2 === 0) {
+                row.classList.add('scroll-left');
+            } else {
+                row.classList.add('scroll-right');
+            }
+            row.innerHTML = `<span>${text.repeat(10)}</span><span>${text.repeat(10)}</span>`; 
+            bgContainer.appendChild(row);
+        }
+    </script>
+</body>
+</html>
